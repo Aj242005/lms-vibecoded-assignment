@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { useUser } from '@clerk/clerk-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Bell, Moon, Sun, Settings } from 'lucide-react';
+import { Search, Bell, Moon, Sun, Settings, User } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import './TopBar.css';
 
 function TopBar() {
-  const { user } = useUser();
   const { isDarkMode, toggleDarkMode } = useTheme();
   const [showNotifications, setShowNotifications] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Mock user data for display
+  const user = {
+    fullName: 'Guest User',
+    firstName: 'Guest',
+    imageUrl: null
+  };
 
   const notifications = [
     { id: 1, title: 'New course enrollment', message: 'John Doe enrolled in React Basics', time: '5m ago', unread: true },

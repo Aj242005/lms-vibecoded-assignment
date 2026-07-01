@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
-import { BookOpen, Home, LayoutDashboard, Search, Bell, LogIn, X, Moon, Sun } from 'lucide-react';
+import { BookOpen, Home, LayoutDashboard, Search, Bell, X, Moon, Sun, User } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
@@ -87,126 +86,105 @@ function Header({ enrolledCount }) {
             />
           </div>
 
-          <SignedIn>
+          <motion.button
+            className="icon-button theme-toggle"
+            onClick={toggleDarkMode}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <motion.div
+              initial={false}
+              animate={{ rotate: isDarkMode ? 360 : 0 }}
+              transition={{ duration: 0.5, ease: 'easeInOut' }}
+            >
+              {isDarkMode ? <Sun size={22} /> : <Moon size={22} />}
+            </motion.div>
+          </motion.button>
+
+          <div className="notifications-wrapper">
             <motion.button
-              className="icon-button theme-toggle"
-              onClick={toggleDarkMode}
+              className="icon-button"
+              onClick={() => setShowNotifications(!showNotifications)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              <motion.div
-                initial={false}
-                animate={{ rotate: isDarkMode ? 360 : 0 }}
-                transition={{ duration: 0.5, ease: 'easeInOut' }}
-              >
-                {isDarkMode ? <Sun size={22} /> : <Moon size={22} />}
-              </motion.div>
+              <Bell size={20} />
+              {unreadCount > 0 && (
+                <motion.span
+                  className="notification-badge"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 500 }}
+                >
+                  {unreadCount}
+                </motion.span>
+              )}
             </motion.button>
 
-            <div className="notifications-wrapper">
-              <motion.button
-                className="icon-button"
-                onClick={() => setShowNotifications(!showNotifications)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Bell size={20} />
-                {unreadCount > 0 && (
-                  <motion.span
-                    className="notification-badge"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 500 }}
+            <AnimatePresence>
+              {showNotifications && (
+                <>
+                  <motion.div
+                    className="notifications-backdrop"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onClick={() => setShowNotifications(false)}
+                  />
+                  <motion.div
+                    className="notifications-dropdown"
+                    initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    {unreadCount}
-                  </motion.span>
-                )}
-              </motion.button>
+                    <div className="notifications-header">
+                      <h3>Notifications</h3>
+                      <button
+                        className="close-notifications"
+                        onClick={() => setShowNotifications(false)}
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
+                    <div className="notifications-list">
+                      {notifications.length === 0 ? (
+                        <div className="no-notifications">
+                          <Bell size={32} />
+                          <p>No notifications yet</p>
+                        </div>
+                      ) : (
+                        notifications.map((notification) => (
+                          <motion.div
+                            key={notification.id}
+                            className={`notification-item ${!notification.read ? 'unread' : ''}`}
+                          >
+                            <div className="notification-content">
+                              <h4>{notification.title}</h4>
+                              <p>{notification.message}</p>
+                              <span className="notification-time">{notification.time}</span>
+                            </div>
+                            {!notification.read && <div className="unread-dot" />}
+                          </motion.div>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                </>
+              )}
+            </AnimatePresence>
+          </div>
 
-              <AnimatePresence>
-                {showNotifications && (
-                  <>
-                    <motion.div
-                      className="notifications-backdrop"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      onClick={() => setShowNotifications(false)}
-                    />
-                    <motion.div
-                      className="notifications-dropdown"
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="notifications-header">
-                        <h3>Notifications</h3>
-                        <button
-                          className="close-notifications"
-                          onClick={() => setShowNotifications(false)}
-                        >
-                          <X size={18} />
-                        </button>
-                      </div>
-                      <div className="notifications-list">
-                        {notifications.length === 0 ? (
-                          <div className="no-notifications">
-                            <Bell size={32} />
-                            <p>No notifications yet</p>
-                          </div>
-                        ) : (
-                          notifications.map((notification) => (
-                            <motion.div
-                              key={notification.id}
-                              className={`notification-item ${!notification.read ? 'unread' : ''}`}
-                            >
-                              <div className="notification-content">
-                                <h4>{notification.title}</h4>
-                                <p>{notification.message}</p>
-                                <span className="notification-time">{notification.time}</span>
-                              </div>
-                              {!notification.read && <div className="unread-dot" />}
-                            </motion.div>
-                          ))
-                        )}
-                      </div>
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
+          <motion.div
+            className="user-menu"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <div className="user-avatar">
+              <User size={20} />
             </div>
-
-            <div className="user-menu">
-              <UserButton
-                appearance={{
-                  elements: {
-                    avatarBox: 'clerk-avatar',
-                    userButtonPopoverCard: 'clerk-popover',
-                  },
-                }}
-                afterSignOutUrl="/"
-              />
-            </div>
-          </SignedIn>
-
-          <SignedOut>
-            <motion.div
-              className="auth-buttons"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Link to="/sign-in" className="btn-sign-in">
-                <LogIn size={18} />
-                Sign In
-              </Link>
-              <Link to="/sign-up" className="btn-sign-up">
-                Get Started
-              </Link>
-            </motion.div>
-          </SignedOut>
+          </motion.div>
         </div>
       </div>
     </motion.header>

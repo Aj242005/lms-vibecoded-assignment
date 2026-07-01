@@ -1,78 +1,46 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ClerkProvider, useUser } from '@clerk/clerk-react';
 import Header from './components/Header';
 import Home from './pages/Home';
 import CoursePage from './pages/CoursePage';
 import Dashboard from './pages/Dashboard';
 import VideoPlayerEnhanced from './components/VideoPlayerEnhanced';
-import SignIn from './pages/SignIn';
-import SignUp from './pages/SignUp';
-import ProtectedRoute from './components/ProtectedRoute';
 import { useState, useEffect } from 'react';
 import { coursesData } from './data/courses';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 
-const CLERK_PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
-
 function AppContent() {
-  const { user, isLoaded } = useUser();
   const [showWelcome, setShowWelcome] = useState(false);
 
-  const getUserKey = () => user?.id || 'guest';
+  const getUserKey = () => 'guest';
 
   const [enrolledCourses, setEnrolledCourses] = useState(() => {
-    if (!isLoaded) return [];
     const userKey = getUserKey();
     const saved = localStorage.getItem(`enrolledCourses_${userKey}`);
     return saved ? JSON.parse(saved) : [];
   });
 
   const [courseProgress, setCourseProgress] = useState(() => {
-    if (!isLoaded) return {};
     const userKey = getUserKey();
     const saved = localStorage.getItem(`courseProgress_${userKey}`);
     return saved ? JSON.parse(saved) : {};
   });
 
-  // Check for first sign-in and show welcome animation
+  // Show welcome animation on first visit
   useEffect(() => {
-    if (isLoaded && user) {
-      const userKey = getUserKey();
-      const hasSeenWelcome = localStorage.getItem(`welcomeSeen_${userKey}`);
+    const userKey = getUserKey();
+    const hasSeenWelcome = localStorage.getItem(`welcomeSeen_${userKey}`);
 
-      if (!hasSeenWelcome) {
-        setShowWelcome(true);
-        localStorage.setItem(`welcomeSeen_${userKey}`, 'true');
+    if (!hasSeenWelcome) {
+      setShowWelcome(true);
+      localStorage.setItem(`welcomeSeen_${userKey}`, 'true');
 
-        // Hide welcome after 3 seconds
-        setTimeout(() => {
-          setShowWelcome(false);
-        }, 3000);
-      }
+      // Hide welcome after 3 seconds
+      setTimeout(() => {
+        setShowWelcome(false);
+      }, 3000);
     }
-  }, [isLoaded, user]);
-
-  // Update localStorage when user changes
-  useEffect(() => {
-    if (isLoaded && user) {
-      const userKey = getUserKey();
-      const savedEnrolled = localStorage.getItem(`enrolledCourses_${userKey}`);
-      const savedProgress = localStorage.getItem(`courseProgress_${userKey}`);
-
-      if (savedEnrolled) {
-        setEnrolledCourses(JSON.parse(savedEnrolled));
-      } else {
-        setEnrolledCourses([]);
-      }
-
-      if (savedProgress) {
-        setCourseProgress(JSON.parse(savedProgress));
-      } else {
-        setCourseProgress({});
-      }
-    }
-  }, [isLoaded, user]);
+  }, []);
 
   const enrollInCourse = (courseId) => {
     if (!enrolledCourses.includes(courseId)) {
@@ -182,7 +150,7 @@ function AppContent() {
                 margin: 0,
               }}
             >
-              Hi {user?.firstName || 'there'}! Let's start your learning journey
+              Let's start your learning journey!
             </motion.p>
           </motion.div>
         )}
@@ -192,8 +160,6 @@ function AppContent() {
         <Header enrolledCount={enrolledCourses.length} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/sign-in/*" element={<SignIn />} />
-          <Route path="/sign-up/*" element={<SignUp />} />
           <Route
             path="/course/:id"
             element={
@@ -207,23 +173,19 @@ function AppContent() {
           <Route
             path="/dashboard"
             element={
-              <ProtectedRoute>
-                <Dashboard
-                  enrolledCourses={enrolledCourses}
-                  courseProgress={courseProgress}
-                />
-              </ProtectedRoute>
+              <Dashboard
+                enrolledCourses={enrolledCourses}
+                courseProgress={courseProgress}
+              />
             }
           />
           <Route
             path="/learn/:courseId/:lessonId"
             element={
-              <ProtectedRoute>
-                <VideoPlayerEnhanced
-                  updateProgress={updateProgress}
-                  courseProgress={courseProgress}
-                />
-              </ProtectedRoute>
+              <VideoPlayerEnhanced
+                updateProgress={updateProgress}
+                courseProgress={courseProgress}
+              />
             }
           />
         </Routes>
@@ -233,23 +195,12 @@ function AppContent() {
 }
 
 function App() {
-  if (!CLERK_PUBLISHABLE_KEY) {
-    return (
-      <div style={{ padding: '40px', textAlign: 'center' }}>
-        <h2>Missing Clerk Publishable Key</h2>
-        <p>Please add your VITE_CLERK_PUBLISHABLE_KEY to .env.local file</p>
-      </div>
-    );
-  }
-
   return (
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY}>
-      <ThemeProvider>
-        <Router>
-          <AppContent />
-        </Router>
-      </ThemeProvider>
-    </ClerkProvider>
+    <ThemeProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </ThemeProvider>
   );
 }
 

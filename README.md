@@ -1,6 +1,6 @@
 # Exceptionals - Premium Learning Management System 🎓
 
-A modern, feature-rich Learning Management System (LMS) built with React, Framer Motion, GSAP, and Clerk authentication. This project showcases premium animations, micro-interactions, and a beautiful UI/UX design inspired by leading platforms like Udemy and Coursera.
+A modern, feature-rich Learning Management System (LMS) built with React, Framer Motion, and GSAP. This project showcases premium animations, micro-interactions, and a beautiful UI/UX design inspired by leading platforms like Udemy and Coursera.
 
 ## ✨ Features
 
@@ -9,7 +9,6 @@ A modern, feature-rich Learning Management System (LMS) built with React, Framer
 - 🎥 **Video Player** - Smooth video learning experience with progress tracking
 - 📊 **Dashboard** - Track learning progress with animated statistics
 - 🏆 **Gamification** - Achievements, progress rings, and confetti celebrations
-- 🔐 **Authentication** - Secure user authentication with Clerk
 - 📱 **Responsive Design** - Works beautifully on all devices
 
 ### Premium Animations & Effects
@@ -42,7 +41,6 @@ A modern, feature-rich Learning Management System (LMS) built with React, Framer
 
 ### Prerequisites
 - Node.js 16+ and npm/yarn
-- A Clerk account (free tier available at [clerk.com](https://clerk.com))
 
 ### Installation
 
@@ -57,25 +55,12 @@ A modern, feature-rich Learning Management System (LMS) built with React, Framer
    npm install
    ```
 
-3. **Set up Clerk Authentication**
-   - Create a free account at [https://clerk.com](https://clerk.com)
-   - Create a new application in the Clerk Dashboard
-   - Copy your Publishable Key
-   - Create a `.env.local` file in the root directory:
-   ```bash
-   cp .env.example .env.local
-   ```
-   - Add your Clerk Publishable Key to `.env.local`:
-   ```
-   VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_key_here
-   ```
-
-4. **Start the development server**
+3. **Start the development server**
    ```bash
    npm run dev
    ```
 
-5. **Open your browser**
+4. **Open your browser**
    Navigate to `http://localhost:5173`
 
 ## 🎨 Key Technologies
@@ -84,7 +69,6 @@ A modern, feature-rich Learning Management System (LMS) built with React, Framer
 - **Vite** - Fast build tool and dev server
 - **Framer Motion** - Production-ready animation library
 - **GSAP** - Professional-grade animations
-- **Clerk** - Complete user authentication
 - **React Router** - Client-side routing
 - **Lucide React** - Beautiful icon library
 - **React Rewards** - Celebration effects (confetti)
@@ -102,8 +86,6 @@ src/
 │   ├── CoursePage.jsx  # Course details with animations
 │   ├── Dashboard.jsx   # User dashboard with gamification
 │   ├── VideoPlayer.jsx # Video learning interface
-│   ├── SignIn.jsx      # Clerk sign-in page
-│   ├── SignUp.jsx      # Clerk sign-up page
 │   └── *.css
 ├── data/               # Static data
 │   └── courses.js      # Course catalog data
@@ -181,14 +163,13 @@ counterAnimation(element, 5000, 2, '+');
 progressRingAnimation(svgCircle, 75, 1.5);
 ```
 
-## 🔐 Authentication Flow
+## 💾 Data Storage
 
-The app uses Clerk for secure authentication:
+The app uses browser localStorage for data persistence:
 
-1. **Protected Routes** - `/dashboard` and `/learn/*` require authentication
-2. **Sign In/Sign Up** - Beautiful animated auth pages
-3. **User Profile** - Clerk's UserButton component in header
-4. **Per-User Data** - Course enrollment stored by user ID
+1. **Course Enrollment** - Enrolled courses stored locally
+2. **Progress Tracking** - Lesson completion and course progress saved
+3. **User Preferences** - Theme preferences and settings saved locally
 
 ## 🎮 Gamification Features
 
@@ -229,15 +210,13 @@ npm run preview
 
 ### Deploy to Vercel/Netlify
 1. Connect your Git repository
-2. Add environment variable: `VITE_CLERK_PUBLISHABLE_KEY`
-3. Build command: `npm run build`
-4. Output directory: `dist`
+2. Build command: `npm run build`
+3. Output directory: `dist`
 
 ## 📚 Learning Resources
 
 - [Framer Motion Documentation](https://www.framer.com/motion/)
 - [GSAP Documentation](https://gsap.com/docs/v3/)
-- [Clerk Documentation](https://clerk.com/docs)
 - [React Documentation](https://react.dev)
 
 ## 🤝 Contributing
@@ -257,7 +236,6 @@ This project is open source and available under the MIT License.
 - Design inspiration from Udemy, Coursera, and MasterClass
 - Animation patterns from Awwwards and Dribbble
 - Icons by Lucide
-- Authentication by Clerk
 - Sample course images from Unsplash
 
 ## 📞 Support
