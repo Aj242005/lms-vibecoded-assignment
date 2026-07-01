@@ -1,0 +1,333 @@
+/* Premium GlassUI (Glassmorphism) Utility Classes */
+
+/* Base Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-md);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glass-lg);
+  transform: translateY(-2px);
+}
+
+/* Glass Variants */
+.glass-card-sm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-sm);
+  border-radius: var(--radius-md);
+}
+
+.glass-card-lg {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-lg);
+  border-radius: var(--radius-xl);
+}
+
+/* Glass Surface (Stronger Blur) */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+/* Glass Panel (For Sidebars, Modals) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-md);
+}
+
+/* Glass Button */
+.glass-btn {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.glass-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+.glass-btn:active {
+  transform: translateY(0);
+}
+
+/* Glass Input */
+.glass-input {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  transition: all var(--transition-base);
+  outline: none;
+}
+
+.glass-input:focus {
+  border-color: var(--border-focus);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+.glass-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Glass Modal/Dialog */
+.glass-modal {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass-lg);
+  padding: 32px;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Glass Header */
+.glass-header {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+/* Glass Sidebar */
+.glass-sidebar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-md);
+}
+
+/* Glass Dropdown */
+.glass-dropdown {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-glass-lg);
+  padding: 8px;
+}
+
+/* Glass Badge */
+.glass-badge {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--glass-border);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Glass Tooltip */
+.glass-tooltip {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  border: 1px solid var(--glass-border);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-glass-md);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Glass Navigation Item */
+.glass-nav-item {
+  background: transparent;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.glass-nav-item:hover {
+  background: var(--hover-bg);
+}
+
+.glass-nav-item.active {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+/* Glass Overlay (for Modals) */
+.glass-overlay {
+  background: var(--overlay-glass);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* Glass Divider */
+.glass-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 24px 0;
+}
+
+/* Glass Border */
+.glass-border {
+  border: 1px solid var(--glass-border);
+}
+
+.glass-border-t {
+  border-top: 1px solid var(--glass-border);
+}
+
+.glass-border-b {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-border-l {
+  border-left: 1px solid var(--glass-border);
+}
+
+.glass-border-r {
+  border-right: 1px solid var(--glass-border);
+}
+
+/* Premium Hover States */
+.glass-hover-lift {
+  transition: all var(--transition-base);
+}
+
+.glass-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+/* Glass Blur Utilities */
+.backdrop-blur-sm {
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+}
+
+/* Premium Card with Mesh Background */
+.glass-card-mesh {
+  background: var(--card-bg);
+  background-image: var(--gradient-mesh);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-md);
+  border-radius: var(--radius-lg);
+}
+
+/* Frosted Glass Effect (Stronger) */
+.glass-frosted {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(180%) var(--glass-blur-strong);
+  -webkit-backdrop-filter: saturate(180%) var(--glass-blur-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+/* Glass Container with Border Highlight */
+.glass-highlight {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass-md);
+  position: relative;
+}
+
+.glass-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+              var(--border-color) 0%,
+              transparent 50%,
+              var(--border-color) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Responsive Glass Effects */
+@media (max-width: 768px) {
+  .glass-card,
+  .glass-surface,
+  .glass-panel {
+    backdrop-filter: var(--blur-md);
+    -webkit-backdrop-filter: var(--blur-md);
+  }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-btn,
+  .glass-nav-item,
+  .glass-hover-lift {
+    transition: none;
+  }
+}

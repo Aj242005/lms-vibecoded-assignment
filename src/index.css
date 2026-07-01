@@ -1,5 +1,6 @@
 @import './styles/variables.css';
 @import './styles/animations.css';
+@import './styles/glass.css';
 @import 'tailwindcss';
 
 * {

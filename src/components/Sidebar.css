@@ -1,8 +1,10 @@
 .sidebar {
   width: 280px;
   height: 100vh;
-  background: var(--sidebar-bg);
-  border-right: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -10,6 +12,11 @@
   top: 0;
   z-index: 100;
   transition: all 0.3s ease;
+}
+
+.dark-mode .sidebar {
+  background: rgba(0, 0, 0, 0.9);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-header {
@@ -29,14 +36,19 @@
 .logo-icon {
   width: 32px;
   height: 32px;
-  color: var(--primary-color);
+  color: #000;
+}
+
+.dark-mode .logo-icon {
+  color: #fff;
 }
 
 .logo-text {
-  background: linear-gradient(135deg, #E879F9 0%, #D946EF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #000;
+}
+
+.dark-mode .logo-text {
+  color: #fff;
 }
 
 .sidebar-nav {
@@ -65,8 +77,13 @@
 }
 
 .sidebar-item.active {
-  background: var(--accent-pink);
-  color: var(--primary-color);
+  background: rgba(0, 0, 0, 0.08);
+  color: #000;
+}
+
+.dark-mode .sidebar-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .sidebar-item.active::before {
@@ -77,8 +94,12 @@
   transform: translateY(-50%);
   width: 4px;
   height: 24px;
-  background: var(--gradient-primary);
+  background: #000;
   border-radius: 0 4px 4px 0;
+}
+
+.dark-mode .sidebar-item.active::before {
+  background: #fff;
 }
 
 .sidebar-footer {
@@ -87,7 +108,10 @@
 }
 
 .upgrade-card {
-  background: var(--gradient-warning);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 24px;
   border-radius: 16px;
   text-align: center;
@@ -95,55 +119,74 @@
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .dark-mode .upgrade-card {
-  background: linear-gradient(135deg, #92400E 0%, #B45309 100%);
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.upgrade-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .upgrade-card:hover {
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
 }
 
 .upgrade-illustration {
   width: 60px;
   height: 60px;
   margin: 0 auto 16px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.05);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.dark-mode .upgrade-illustration {
+  background: rgba(255, 255, 255, 0.05);
+}
+
 .zap-icon {
   width: 32px;
   height: 32px;
-  color: #F59E0B;
+  color: #525252;
+}
+
+.dark-mode .zap-icon {
+  color: #a3a3a3;
 }
 
 .upgrade-card h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #1F2937;
+  color: #000;
   margin-bottom: 8px;
 }
 
 .dark-mode .upgrade-card h3 {
-  color: #FEF3C7;
+  color: #fff;
 }
 
 .upgrade-card p {
   font-size: 13px;
-  color: #4B5563;
+  color: #525252;
   margin-bottom: 16px;
   line-height: 1.5;
 }
 
 .dark-mode .upgrade-card p {
-  color: #FDE68A;
+  color: #a3a3a3;
 }
 
 .upgrade-button {
   width: 100%;
   padding: 10px 20px;
-  background: var(--gradient-primary);
+  background: #000;
   color: white;
   border: none;
   border-radius: 8px;
@@ -151,12 +194,22 @@
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s;
-  box-shadow: 0 4px 12px rgba(232, 121, 249, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .upgrade-button {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
 
 .upgrade-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(232, 121, 249, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .upgrade-button:hover {
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.3);
 }
 
 .sign-out-button {

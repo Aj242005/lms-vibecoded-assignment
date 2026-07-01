@@ -11,10 +11,20 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 50%, #f0f0f0 100%);
+  background: linear-gradient(90deg,
+              rgba(0, 0, 0, 0.03) 0%,
+              rgba(0, 0, 0, 0.05) 50%,
+              rgba(0, 0, 0, 0.03) 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s infinite linear;
   border-radius: 8px;
+}
+
+.dark-mode .skeleton {
+  background: linear-gradient(90deg,
+              rgba(255, 255, 255, 0.03) 0%,
+              rgba(255, 255, 255, 0.05) 50%,
+              rgba(255, 255, 255, 0.03) 100%);
 }
 
 .skeleton-text {
@@ -137,14 +147,29 @@
   }
 }
 
-/* Glow Animation */
+/* Premium Glow Animation (Black/White) */
 @keyframes glow {
   0%, 100% {
-    box-shadow: 0 4px 16px rgba(232, 121, 249, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   }
   50% {
-    box-shadow: 0 6px 24px rgba(232, 121, 249, 0.6),
-                0 0 40px rgba(232, 121, 249, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15),
+                0 0 1px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Dark Mode Glow */
+.dark-mode .animate-glow {
+  animation: glowDark 2s ease-in-out infinite;
+}
+
+@keyframes glowDark {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.15),
+                0 0 1px rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -311,8 +336,13 @@
 }
 
 .hover-glow:hover {
-  box-shadow: 0 8px 24px rgba(232, 121, 249, 0.4),
-              0 0 40px rgba(232, 121, 249, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12),
+              0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode .hover-glow:hover {
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.15),
+              0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .hover-rotate:hover {
@@ -354,12 +384,17 @@
 }
 
 .spinner {
-  border: 3px solid #f3f3f3;
-  border-top: 3px solid #E879F9;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #000000;
   border-radius: 50%;
   width: 40px;
   height: 40px;
   animation: spin 1s linear infinite;
+}
+
+.dark-mode .spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #ffffff;
 }
 
 .spinner-small {

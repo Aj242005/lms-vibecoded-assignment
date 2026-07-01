@@ -40,7 +40,6 @@ function Header({ enrolledCount }) {
       className="header"
       style={{
         boxShadow: headerShadow,
-        backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.98)' : '#fff',
         backdropFilter: isScrolled ? 'blur(10px)' : 'none'
       }}
       initial={{ y: -100 }}
@@ -162,7 +161,6 @@ function Header({ enrolledCount }) {
                             <motion.div
                               key={notification.id}
                               className={`notification-item ${!notification.read ? 'unread' : ''}`}
-                              whileHover={{ backgroundColor: '#f8f9fa' }}
                             >
                               <div className="notification-content">
                                 <h4>{notification.title}</h4>
